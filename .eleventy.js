@@ -67,8 +67,8 @@ export default function (eleventyConfig) {
     if (course.status === "Completed") completedCourses += 1;
     else inProgressCourses += 1;
   }
-  if (completedCourses !== 26 || inProgressCourses !== 6) {
-    throw new Error(`Expected 26 completed and 6 in-progress courses; found ${completedCourses} and ${inProgressCourses}.`);
+  if (completedCourses !== 30 || inProgressCourses !== 2) {
+    throw new Error(`Expected 30 completed and 2 in-progress courses; found ${completedCourses} and ${inProgressCourses}.`);
   }
   const introWords = [].concat(profile.introduction || "").join(" ").trim().split(/\s+/).length;
   if (!profile.education || !profile.location || !profile.introduction || introWords < 70 || introWords > 200) {
