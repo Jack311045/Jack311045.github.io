@@ -60,8 +60,43 @@
       ]
     },
     {
-      "name": "Met Museum Cross-Modal Search",
+      "name": "Chihaya Desktop",
       "order": 4,
+      "status": "LLM Reliability & Evaluation",
+      "dates": "Nov 2026–Present",
+      "summary": "Local-first desktop task and schedule assistant with code-enforced privacy and approval guardrails, an append-only SQLite audit trail, and a 3-tier hash-locked reliability evaluation harness.",
+      "technology": ["Python", "Anthropic API", "SQLite", "Google Calendar API (read-only)", "Gmail API (read-only)", "Local OCR", "unittest", "PyYAML"],
+      "highlights": [
+        "Built a frozen, hash-locked 3-tier evaluation harness: deterministic fault injection across 5 seams, a live consistency benchmark (3 attempts per case), and a 14-case holdout suite, reporting accuracy alongside latency and cost.",
+        "Audited and fixed 7 failure modes, including silent false success, calendar prompt injection, lost pending proposals, email-title leaks, and destructive undo, raising the deterministic pass rate from 5/30 (17%) to 30/30 (100%).",
+        "Raised live pass^3 consistency (all 3 attempts pass) from 16/21 (76%) to 19/21 (90%; 61/63 attempts, ~$0.06 per run). The holdout, blind on its first run, went from 8/14 to 14/14 after its failures guided further fixes. Backed by a 227-test unit suite.",
+        "Implemented a fail-closed, append-only SQLite audit log, attached to the task database so each change and its audit row commit together, plus a CLI that traces rule triggers, approvals, field-level diffs, and rejected undos; verified by a 7/7 deterministic audit suite."
+      ],
+      "links": [
+        {
+          "label": "Source code",
+          "url": "https://github.com/Jack311045/chydesktop"
+        }
+      ]
+    },
+    {
+      "name": "2027 Job-Search ETL & Triage Pipeline",
+      "order": 5,
+      "status": "Data Engineering & LLM Triage",
+      "dates": "Dec 2026",
+      "summary": "End-to-end deterministic job-ingestion ETL for 2027 new-grad roles with a prompt-cached LLM red-flag scorer, local FastAPI triage dashboard, and read-only Gmail application-status sync.",
+      "technology": ["Python", "SQLite", "FastAPI", "Uvicorn", "Anthropic API (Haiku, Sonnet)", "Gmail API (read-only)", "pytest", "Windows Task Scheduler"],
+      "highlights": [
+        "Built a deterministic ETL ingesting 3 public new-grad JSON feeds and 74 company ATS boards (48 Greenhouse, 21 Ashby, 5 Lever) in ~30s per sync.",
+        "Cut 1,779 postings to 483, including 98 Tier 1 (NY/NJ/Remote) roles, through URL/title deduplication, seniority and URL filtering, and dead-link closing.",
+        "Added prompt-cached Claude Haiku scoring (estimated ~$0.05 per 100 postings) that flags hidden experience and clearance requirements, plus on-demand Sonnet tailoring briefs.",
+        "Built a keyboard-driven FastAPI dashboard and read-only Gmail sync with monotonic status progression (applied, OA, interview, offer/rejected) and a review queue for ambiguous matches, backed by 175 passing pytest tests."
+      ],
+      "links": []
+    },
+    {
+      "name": "Met Museum Cross-Modal Search",
+      "order": 6,
       "status": "Multimodal Retrieval System",
       "dates": "Dec 2025–Jan 2026",
       "summary": "Bidirectional text-to-image and image-to-text retrieval engine over the Met Open Access collection with contrastive PyTorch projection heads and FAISS indexing.",
@@ -79,7 +114,7 @@
     },
     {
       "name": "Recipe Discovery & Semantic Search",
-      "order": 5,
+      "order": 7,
       "status": "Hybrid Search & Clustering",
       "dates": "Jan–May 2026",
       "summary": "Hybrid and multimodal recipe search with custom clustering and an interactive exploration interface.",
@@ -98,7 +133,7 @@
     },
     {
       "name": "NYC Taxi Autoencoder Demo",
-      "order": 6,
+      "order": 8,
       "status": "Interactive ML demo",
       "dates": "",
       "summary": "A PyTorch autoencoder demo for exploring a two-dimensional latent representation of taxi data.",
@@ -116,7 +151,7 @@
     },
     {
       "name": "Chunithm Request Bot",
-      "order": 7,
+      "order": 9,
       "status": "Open-source bot",
       "dates": "",
       "summary": "A Discord bot for managing Chunithm song requests during livestream sessions.",

@@ -39,11 +39,12 @@ window.addEventListener("hashchange", () => activateFileTab(location.hash.slice(
 document.querySelectorAll(".accordion-list").forEach((list) => {
   const button = list.nextElementSibling;
   const items = [...list.querySelectorAll(":scope > details")];
-  if (!button?.matches(".show-more") || items.length <= 3) {
+  const visibleCount = Number(list.dataset.visibleCount) || 3;
+  if (!button?.matches(".show-more") || items.length <= visibleCount) {
     if (button?.matches(".show-more")) button.hidden = true;
     return;
   }
-  const extra = items.slice(3);
+  const extra = items.slice(visibleCount);
   extra.forEach((item) => list.querySelector(".extra-items").append(item));
   const container = list.querySelector(".extra-items");
   button.addEventListener("click", () => {

@@ -67,7 +67,7 @@
             <p class="eyebrow">SELECTED WORK</p>
             <h1>Projects</h1>
             <p class="body-copy muted">Selected projects in applied AI, data and ML engineering, full-stack systems, and document intelligence.</p>
-            <div class="accordion-list" data-accordion-list="projects">
+            <div class="accordion-list" data-accordion-list="projects" data-visible-count="5">
               {% for project in projects.items | sort(false, false, "order") %}
                 <details class="entry-card" {% if loop.first %}open{% endif %}>
                   <summary>
